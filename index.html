@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Name - Resume</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .resume-card {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        /* === HEADER === */
+        .header {
+            background: linear-gradient(135deg, #1e2a3a, #0f172a);
+            padding: 40px 50px;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .header-left .tagline {
+            font-size: 18px;
+            font-weight: 400;
+            opacity: 0.8;
+            margin-top: 6px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 15px;
+        }
+
+        .header-right a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            opacity: 0.85;
+        }
+
+        .header-right a:hover {
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+
+        /* === BODY === */
+        .body {
+            display: grid;
+            grid-template-columns: 1fr 2.2fr;
+            gap: 0;
+        }
+
+        /* === SIDEBAR === */
+        .sidebar {
+            background: #f8fafc;
+            padding: 35px 30px;
+            border-right: 1px solid #e9edf2;
+        }
+
+        .sidebar h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #64748b;
+            margin: 30px 0 14px 0;
+            font-weight: 700;
+        }
+
+        .sidebar h3:first-of-type {
+            margin-top: 0;
+        }
+
+        .sidebar .item {
+            margin-bottom: 14px;
+        }
+
+        .sidebar .item .label {
+            font-weight: 600;
+            font-size: 15px;
+            color: #0f172a;
+        }
+
+        .sidebar .item .desc {
+            font-size: 14px;
+            color: #334155;
+            line-height: 1.5;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tags span {
+            background: #e2e8f0;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #0f172a;
+        }
+
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            padding: 4px 0;
+        }
+
+        .lang-item .level {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* === MAIN === */
+        .main {
+            padding: 35px 40px;
+        }
+
+        .main h2 {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #64748b;
+            font-weight: 700;
+            margin: 30px 0 16px 0;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+
+        .main h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .exp-item {
+            margin-bottom: 28px;
+        }
+
+        .exp-item .top {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: baseline;
+        }
+
+        .exp-item .top .title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .exp-item .top .company {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 15px;
+        }
+
+        .exp-item .top .date {
+            font-size: 14px;
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        .exp-item ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 8px;
+        }
+
+        .exp-item ul li {
+            font-size: 15px;
+            color: #334155;
+            line-height: 1.7;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .exp-item ul li::before {
+            content: "▹";
+            position: absolute;
+            left: 0;
+            color: #1e2a3a;
+            font-weight: 700;
+        }
+
+        .edu-item {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            font-size: 15px;
+            padding: 6px 0;
+        }
+
+        .edu-item .degree {
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .edu-item .school {
+            color: #475569;
+        }
+
+        .edu-item .year {
+            color: #94a3b8;
+        }
+
+        /* === BUTTON / BADGE === */
+        .badge-download {
+            text-align: center;
+            padding: 20px 0 10px 0;
+        }
+
+        .badge-download a {
+            display: inline-block;
+            background: #0f172a;
+            color: white;
+            padding: 12px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+        }
+
+        .badge-download a:hover {
+            background: #1e2a3a;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.3);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 750px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+                padding: 30px 24px;
+            }
+
+            .header-left h1 {
+                font-size: 32px;
+            }
+
+            .body {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                border-right: none;
+                border-bottom: 1px solid #e9edf2;
+            }
+
+            .main {
+                padding: 28px 24px;
+            }
+        }
+
+        @media print {
+            .badge-download {
+                display: none;
+            }
+            .resume-card {
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="resume-card">
+
+        <!-- HEADER -->
+        <div class="header">
+            <div class="header-left">
+                <h1>Jha Lucky Sunil</h1>
+                <div class="tagline">Cloud Engineer  · Student</div>
+            </div>
+            <div class="header-right">
+                <a href="mailto:you@email.com"><i class="fas fa-envelope"></i> jhaluckysunil2006@gmail.com</a>
+                <a href="#"><i class="fas fa-phone"></i> +91 8799525356</a>
+                <a href="https://github.com/lucky-jha"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://www.linkedin.com/in/lucky-jha/"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+        </div>
+
+        <!-- BODY -->
+        <div class="body">
+
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+
+                <h3><i class="fas fa-user" style="margin-right:8px;"></i> Profile</h3>
+                <div class="item">
+                    <div class="desc">
+                       Motivated cloud computing professional with strong expertise in AWS,
+                    Docker, and Linux. Certified in cloud fundamentals and eager to design
+                    secure, scalable, and cost-effective cloud architectures for an innovative
+                    team.
+                    </div>
+                </div>
+
+                <h3><i class="fas fa-map-pin" style="margin-right:8px;"></i> Location</h3>
+                <div class="item">
+                    <div class="desc">Vapi , Gujarat,India</div>
+                </div>
+
+                <h3><i class="fas fa-code" style="margin-right:8px;"></i> Skills</h3>
+                <div class="item">
+                    <div class="skill-tags">
+                        <span> AWS (EC2, S3, RDS, IAM, Lambda)</span>
+                        <span>Linux (Ubuntu, CentOS)</span>
+                        <span>Networking</span>
+                        <span>Docker</span>
+                        <span>Kubernetes</span>
+                        <span>Soft Skills: Problem Solving, Analytical Thinking, Troubleshooting, Collaboration</span>
+                    </div>
+                </div>
+
+                <h3><i class="fas fa-globe" style="margin-right:8px;"></i> Languages</h3>
+                <div class="lang-item"><span>English</span> <span class="level">Fluent</span></div>
+                <div class="lang-item"><span>Hindi</span> <span class="level">Native</span></div>
+
+                <h3><i class="fas fa-certificate" style="margin-right:8px;"></i> Certifications</h3>
+                <div class="item">
+                    <div class="label">aws cloud practitioner</div>
+                    <div class="desc">Issuer · 2026</div>
+                </div>
+            </div>
+
+            <!-- MAIN -->
+            <div class="main">
+
+                <h2><i class="fas fa-briefcase" style="margin-right:10px;"></i> Experience</h2>
+
+                <div class="exp-item">
+                    <div class="top">
+                        <span class="title">Inten </span>
+                        <span class="company">Mind-invation</span>
+                        <span class="date">July 2026</span>
+                    </div>
+                    <ul>
+                        <li>Led a team of 4 to complete project , Online voting system</li>
+                        <li>Developed and maintained key features using [cloud].</li>
+                        
+                    </ul>
+                </div>
+
+                <div class="exp-item">
+                   <!-- <div class="top">
+                        <span class="title">Previous Role</span>
+                        <span class="company">Previous Company</span>
+                        <span class="date">Jun 2021 – Dec 2022</span>
+                    </div> 
+                    <ul>
+                        <li>Optimized internal workflows, saving 15+ hours per week.</li>
+                        <li>Implemented new tools that improved team productivity.</li>
+                        <li>Received "Employee of the Quarter" award.</li>
+                    </ul> -->
+                </div>
+
+                <h2><i class="fas fa-graduation-cap" style="margin-right:10px;"></i> Education</h2>
+
+                <div class="edu-item">
+                    <span class="degree">B.E in Computer Engineering</span>
+                    <span class="school">GTU</span>
+                    <span class="year">2027</span>
+                </div>
+                <div class="edu-item">
+                    <span class="degree">Class 12th</span>
+                    <span class="school">SVD DAMAN</span>
+                    <span class="year">2023</span>
+                </div>
+
+                <h2><i class="fas fa-star" style="margin-right:10px;"></i> Projects / Achievements</h2>
+               <div class="exp-item" style="margin-bottom:0;">
+                    <ul>
+                        <li><strong>online voting system:</strong> A secure web application that automates the electoral process, allowing voters to cast ballots remotely while preventing duplicate submissions.</li>
+                      <!--C:\Users\jhalu\OneDrive\Desktop\online voting\my resume\index.html <li><strong>Open Source Contribution:</strong> Contributed to [project] with X PRs.</li>
+                        <li><strong>Hackathon:</strong> Winner at [event name] for [solution].</li> -->
+                    </ul>
+                </div> 
+
+                <!-- DOWNLOAD BUTTON -->
+                <div class="badge-download">
+                    <a href="#" onclick="window.print(); return false;">
+                        <i class="fas fa-download" style="margin-right:10px;"></i> Download as PDF
+                    </a>
+                </div>
+
+            </div>
+            <!-- /main -->
+        </div>
+        <!-- /body -->
+    </div>
+    <!-- /resume-card -->
+
+</body>
+</html>
