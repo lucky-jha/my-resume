@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Your Name - Resume</title>
+    <title>Jha Lucky Sunil - Resume</title>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <!-- Google Fonts -->
@@ -212,6 +212,7 @@
             line-height: 1.7;
             padding-left: 20px;
             position: relative;
+            margin-bottom: 6px;
         }
 
         .exp-item ul li::before {
@@ -220,6 +221,19 @@
             left: 0;
             color: #1e2a3a;
             font-weight: 700;
+        }
+
+        /* Highlight cloud project with a subtle background */
+        .project-highlight {
+            background: #f0f7ff;
+            border-left: 4px solid #1e2a3a;
+            padding: 12px 16px 12px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 8px;
+        }
+
+        .project-highlight li::before {
+            color: #0f172a !important;
         }
 
         .edu-item {
@@ -268,6 +282,18 @@
             box-shadow: 0 12px 28px rgba(15, 23, 42, 0.3);
         }
 
+        .tech-badge {
+            display: inline-block;
+            background: #1e2a3a;
+            color: white;
+            font-size: 11px;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            margin-left: 8px;
+        }
+
         /* === RESPONSIVE === */
         @media (max-width: 750px) {
             .header {
@@ -303,6 +329,11 @@
                 box-shadow: none;
                 border-radius: 0;
             }
+            .project-highlight {
+                background: #f0f7ff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
         }
     </style>
 </head>
@@ -314,13 +345,13 @@
         <div class="header">
             <div class="header-left">
                 <h1>Jha Lucky Sunil</h1>
-                <div class="tagline">Cloud Engineer  · Student</div>
+                <div class="tagline">Cloud Engineer · Student</div>
             </div>
             <div class="header-right">
                 <a href="mailto:you@email.com"><i class="fas fa-envelope"></i> jhaluckysunil2006@gmail.com</a>
                 <a href="#"><i class="fas fa-phone"></i> +91 8799525356</a>
                 <a href="https://github.com/lucky-jha"><i class="fab fa-github"></i> GitHub</a>
-                <a href="https://www.linkedin.com/in/lucky-jha/"><i class="fab fa-linkedin"></i> LinkedIn </a>
+                <a href="https://www.linkedin.com/in/lucky-jha/"><i class="fab fa-linkedin"></i> LinkedIn</a>
             </div>
         </div>
 
@@ -342,17 +373,19 @@
 
                 <h3><i class="fas fa-map-pin" style="margin-right:8px;"></i> Location</h3>
                 <div class="item">
-                    <div class="desc">Vapi , Gujarat,India</div>
+                    <div class="desc">Vapi, Gujarat, India</div>
                 </div>
 
                 <h3><i class="fas fa-code" style="margin-right:8px;"></i> Skills</h3>
                 <div class="item">
                     <div class="skill-tags">
-                        <span> AWS (EC2, S3, RDS, IAM, Lambda)</span>
+                        <span>AWS (EC2, S3, RDS, IAM, Lambda)</span>
                         <span>Linux (Ubuntu, CentOS)</span>
                         <span>Networking</span>
                         <span>Docker</span>
                         <span>Kubernetes</span>
+                        <span>Python</span>
+                        <span>Serverless Architecture</span>
                         <span>Soft Skills: Problem Solving, Analytical Thinking, Troubleshooting, Collaboration</span>
                     </div>
                 </div>
@@ -363,7 +396,7 @@
 
                 <h3><i class="fas fa-certificate" style="margin-right:8px;"></i> Certifications</h3>
                 <div class="item">
-                    <div class="label">aws cloud practitioner</div>
+                    <div class="label">AWS Cloud Practitioner</div>
                     <div class="desc">Issuer · 2026</div>
                 </div>
             </div>
@@ -375,28 +408,14 @@
 
                 <div class="exp-item">
                     <div class="top">
-                        <span class="title">Inten </span>
+                        <span class="title">Intern</span>
                         <span class="company">Mind-invation</span>
                         <span class="date">July 2026</span>
                     </div>
                     <ul>
-                        <li>Led a team of 4 to complete project , Online voting system</li>
-                        <li>Developed and maintained key features using [cloud].</li>
-                        
+                        <li>Led a team of 4 to complete project: Online Voting System</li>
+                        <li>Developed and maintained key features using cloud services</li>
                     </ul>
-                </div>
-
-                <div class="exp-item">
-                   <!-- <div class="top">
-                        <span class="title">Previous Role</span>
-                        <span class="company">Previous Company</span>
-                        <span class="date">Jun 2021 – Dec 2022</span>
-                    </div> 
-                    <ul>
-                        <li>Optimized internal workflows, saving 15+ hours per week.</li>
-                        <li>Implemented new tools that improved team productivity.</li>
-                        <li>Received "Employee of the Quarter" award.</li>
-                    </ul> -->
                 </div>
 
                 <h2><i class="fas fa-graduation-cap" style="margin-right:10px;"></i> Education</h2>
@@ -408,18 +427,66 @@
                 </div>
                 <div class="edu-item">
                     <span class="degree">Class 12th</span>
-                    <span class="school">SVD DAMAN</span>
+                    <span class="school">SVD Daman</span>
                     <span class="year">2023</span>
                 </div>
 
-                <h2><i class="fas fa-star" style="margin-right:10px;"></i> Projects / Achievements</h2>
-               <div class="exp-item" style="margin-bottom:0;">
+                <h2><i class="fas fa-star" style="margin-right:10px;"></i> Projects</h2>
+
+                <!-- === HIGHLIGHTED CLOUD PROJECT === -->
+                <div class="exp-item">
+                    <div class="top">
+                        <span class="title">Serverless Website Monitoring System <span class="tech-badge">AWS</span></span>
+                        <span class="date">Aug 2026</span>
+                    </div>
+                    <div class="project-highlight">
+                        <ul>
+                            <li>
+                                <strong>Built a fully automated website availability checker</strong> using 
+                                <strong>AWS Lambda</strong> (Python) that monitors websites every 5 minutes
+                            </li>
+                            <li>
+                                Configured <strong>Amazon EventBridge</strong> to trigger Lambda on a schedule, 
+                                eliminating manual intervention
+                            </li>
+                            <li>
+                                Implemented <strong>S3 storage</strong> to automatically archive all check results 
+                                as JSON files with timestamp-based folder structure (YYYY/MM/DD)
+                            </li>
+                            <li>
+                                Added comprehensive <strong>error handling</strong> for timeouts, connection errors, 
+                                and HTTP exceptions to ensure production-grade reliability
+                            </li>
+                            <li>
+                                <strong>Tech Stack:</strong> AWS Lambda, Amazon S3, EventBridge, CloudWatch Logs, 
+                                Python (urllib, boto3)
+                            </li>
+                            <li>
+                                <strong>Impact:</strong> Zero-server management with 100% automation on AWS Free Tier
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- === SECOND PROJECT === -->
+                <div class="exp-item">
+                    <div class="top">
+                        <span class="title">Online Voting System <span class="tech-badge">Web App</span></span>
+                        <span class="date">2026</span>
+                    </div>
                     <ul>
-                        <li><strong>online voting system:</strong> A secure web application that automates the electoral process, allowing voters to cast ballots remotely while preventing duplicate submissions.</li>
-                      <!--C:\Users\jhalu\OneDrive\Desktop\online voting\my resume\index.html <li><strong>Open Source Contribution:</strong> Contributed to [project] with X PRs.</li>
-                        <li><strong>Hackathon:</strong> Winner at [event name] for [solution].</li> -->
+                        <li>
+                            <strong>Secure web application</strong> that automates the electoral process, 
+                            allowing voters to cast ballots remotely
+                        </li>
+                        <li>
+                            Implemented duplicate submission prevention and voter authentication
+                        </li>
+                        <li>
+                            Led a team of 4 developers to complete the project successfully
+                        </li>
                     </ul>
-                </div> 
+                </div>
 
                 <!-- DOWNLOAD BUTTON -->
                 <div class="badge-download">
